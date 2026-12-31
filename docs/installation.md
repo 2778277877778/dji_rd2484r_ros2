@@ -41,7 +41,7 @@
 
 ### 3.2 RoboStack Lyrical（免 sudo、用户态、社区二进制）
 
-RoboStack 当前提供独立频道 `https://prefix.dev/robostack-lyrical`，包含 `ros-lyrical-desktop 0.13.0`（Linux x86-64，glibc ≥2.28；Debian 13 glibc 2.41 满足）。2026-12-28 观察到的版本略滞后上游：rviz2 15.3.1、rosbag2 0.333.4→**0.33.4**、rclcpp 32.0.4（上游分别 15.3.3、0.33.6、32.0.8）；其 Python 构建为 3.12/3.14，不是系统 3.13。**这是社区 conda 构建，不是 Debian 官方包，也不能验证 Debian 的 apt 依赖解析/ABI。**
+RoboStack 当前提供独立频道 `https://prefix.dev/robostack-lyrical`，包含 `ros-lyrical-desktop 0.13.0`（Linux x86-64，glibc ≥2.28；Debian 13 glibc 2.41 满足）。2026-12-28 观察到的版本略滞后上游：rviz2 15.3.1、rosbag2 0.33.4、rclcpp 32.0.4（上游分别 15.3.3、0.33.6、32.0.8）；其 Python 构建为 3.12/3.14，不是系统 3.13。**这是社区 conda 构建，不是 Debian 官方包，也不能验证 Debian 的 apt 依赖解析/ABI。**
 
 示例（`micromamba` 已安装时；本仓库附 `scripts/setup_robostack_lyrical.sh` 作为起点）：
 
