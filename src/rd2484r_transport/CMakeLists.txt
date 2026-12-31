@@ -42,6 +42,7 @@ install(TARGETS rd2484r_transport EXPORT rd2484r_transportTargets
 )
 install(DIRECTORY include/ DESTINATION include)
 
-ament_export_targets(rd2484r_transportTargets HAS_LIBRARY_TARGET)
+ament_export_targets(rd2484r_transportTargets NAMESPACE rd2484r:: HAS_LIBRARY_TARGET)
+ament_export_include_directories(include)
 ament_export_dependencies(rd2484r_core)
 ament_package()

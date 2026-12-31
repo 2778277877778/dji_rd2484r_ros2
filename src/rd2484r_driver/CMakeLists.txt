@@ -14,12 +14,13 @@ find_package(rd2484r_transport REQUIRED)
 find_package(rd2484r_msgs REQUIRED)
 
 add_executable(radar_node src/radar_node.cpp)
+target_include_directories(radar_node PRIVATE ${rd2484r_transport_INCLUDE_DIRS})
 target_link_libraries(radar_node PRIVATE
   rclcpp::rclcpp
   ${std_msgs_TARGETS}
   ${rd2484r_msgs_TARGETS}
   rd2484r::rd2484r_core
-  rd2484r_transport
+  rd2484r::rd2484r_transport
 )
 target_compile_features(radar_node PRIVATE cxx_std_20)
 
