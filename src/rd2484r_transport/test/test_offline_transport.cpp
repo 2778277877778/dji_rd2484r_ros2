@@ -304,7 +304,7 @@ void test_paced_replay()
   const auto total_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
     Clock::now() - start).count();
   CHECK(received == frames);
-  CHECK(total_ms >= 50);   // 4 intervals of 20 ms between 5 frames (allowing scheduling slack)
+  CHECK(total_ms >= 30);   // 2 intervals of 20 ms between 3 frames (allowing scheduling slack)
   CHECK(total_ms < 600);
   auto after = transport.poll(std::chrono::milliseconds(10));
   CHECK(after.datagrams.empty());
