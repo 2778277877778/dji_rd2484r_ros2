@@ -9,7 +9,6 @@
 set -euo pipefail
 
 PREFIX="${ROBOSTACK_PREFIX:-${HOME}/ros-lyrical-env}"
-JOBS="${MICROMAMBA_JOBS:-4}"
 MAMBA="${HOME}/.local/bin/micromamba"
 MAMBA_ROOT="${MAMBA_ROOT_PREFIX:-${HOME}/.local/share/mamba}"
 
@@ -22,10 +21,8 @@ export MAMBA_ROOT_PREFIX="${MAMBA_ROOT}"
 "${MAMBA}" create -y -p "${PREFIX}" -c https://prefix.dev/robostack-lyrical -c conda-forge \
   ros-lyrical-desktop
 
-# shellcheck disable=SC1091
-source "${PREFIX}/etc/conda/activate.d/activate_ros2.sh" 2>/dev/null || true
-export PATH="${PREFIX}/bin:${PATH}"
-"${PREFIX}/bin/python" --version
-"${PREFIX}/bin/ros2" --help >/dev/null
+"${MAMBA}" run -p "${PREFIX}" python --version
+"${MAMBA}" run -p "${PREFIX}" ros2 --help >/dev/null
 echo "RoboStack Lyrical environment ready at ${PREFIX}"
-echo "Activate with: export PATH=\"${PREFIX}/bin:\$PATH\" && source \"${PREFIX}/etc/conda/activate.d/activate_ros2.sh\""
+echo "Activate with: micromamba activate \"${PREFIX}\" (after eval \"\$(micromamba shell hook --shell bash)\")"
+echo "Or run one command with: micromamba run -p \"${PREFIX}\" bash -c '...'"
