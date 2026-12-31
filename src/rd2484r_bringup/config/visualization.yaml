@@ -1,0 +1,16 @@
+marker_publisher:
+  ros__parameters:
+    detections_topic: /dji_radar/detections
+    status_topic: /dji_radar/status
+    visualization_topic: /dji_radar/visualization
+    frame_id: rd2484r_link
+    range_max_m: 70.0
+    ring_step_m: 10.0
+    gap_threshold_deg: 10.0
+    max_detection_labels: 12
+
+pointcloud_publisher:
+  ros__parameters:
+    detections_topic: /dji_radar/detections
+    points_topic: /dji_radar/points
+    target_frame: ""

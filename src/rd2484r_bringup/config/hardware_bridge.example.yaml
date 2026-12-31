@@ -1,0 +1,13 @@
+# READ-ONLY, UNVERIFIED-ON-HARDWARE example.  Requires an already-working
+# upstream qiaoen_python/RD2484R T40R bridge and safe motor/radar setup.
+# This driver only sends T40R HEARTBEAT frames; it never sends CMD or CAN.
+radar_node:
+  ros__parameters:
+    mode: hardware_bridge
+    frame_id: rd2484r_link
+    bridge_host: "192.168.9.1"
+    bridge_port: 46000
+    azimuth_offset_rad: 0.0
+    validate_max_range_m: 65.535
+    max_points_per_frame: 8192
+    stale_timeout_ms: 1500

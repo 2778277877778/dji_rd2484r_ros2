@@ -1,0 +1,25 @@
+# Build outputs
+build/
+install/
+log/
+build_*/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Bags and captures produced by users
+bags/
+*.mcap
+*.db3
+*.bag
+
+# Editor / OS cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+build_local_build.log

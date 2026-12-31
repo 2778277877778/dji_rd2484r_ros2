@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rd2484r_tools</name>
+  <version>0.1.0</version>
+  <description>Offline wire-format inspector and rosbag2 analyzer tools for RD2484R radar captures.</description>
+  <maintainer email="maintainers@example.invalid">dji_rd2484r_ros2 contributors</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>rosbag2_py</exec_depend>
+  <exec_depend>rd2484r_msgs</exec_depend>
+  <exec_depend>python3</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

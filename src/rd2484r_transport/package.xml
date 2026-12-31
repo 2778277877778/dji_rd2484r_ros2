@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rd2484r_transport</name>
+  <version>0.1.0</version>
+  <description>Transport abstractions for RD2484R research data: offline length-prefixed capture replay and read-only hardware ingress (UDP 40204 listener, T40R bridge TCP client with HEARTBEAT-only keepalive).</description>
+  <maintainer email="maintainers@example.invalid">dji_rd2484r_ros2 contributors</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rd2484r_core</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

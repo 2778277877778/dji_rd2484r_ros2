@@ -1,0 +1,13 @@
+# Example parameter-only launch of radar_node (no RViz, no derived nodes):
+#   ros2 run rd2484r_driver radar_node --ros-args --params-file <this file>
+radar_node:
+  ros__parameters:
+    mode: simulation
+    frame_id: rd2484r_link
+    sim_rate_hz: 10.0
+    sim_seed: 2484
+    sim_drop_every_n: 0
+    stale_timeout_ms: 1500
+    qos_reliability: reliable
+    qos_durability: volatile
+    qos_depth: 10
