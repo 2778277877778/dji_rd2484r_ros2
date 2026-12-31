@@ -11,6 +11,7 @@ __pycache__/
 
 # Bags and captures produced by users
 bags/
+artifacts/
 *.mcap
 *.db3
 *.bag

@@ -54,6 +54,7 @@ else
 fi
 
 # shellcheck disable=SC1091
+set +u
 if [[ -f /opt/ros/lyrical/setup.bash ]]; then
   source /opt/ros/lyrical/setup.bash
 fi
@@ -63,6 +64,7 @@ if [[ ! -f "${ROOT}/install/setup.bash" ]]; then
 fi
 # shellcheck disable=SC1091
 source "${ROOT}/install/setup.bash"
+set -u
 
 export ROS_DOMAIN_ID="${RD2484R_DOMAIN_ID:-$((150 + $$ % 60))}"
 export LIBGL_ALWAYS_SOFTWARE=1
