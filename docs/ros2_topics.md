@@ -22,10 +22,10 @@
 
 | 可执行文件 | 包 | 节点名（默认） | 说明 |
 |---|---|---|---|
-| `radar_node` | `rd2484r_driver` | `radar_node` | 仿真/离线/只读在线数据源 → 统一检测与状态话题 |
-| `diagnostics_node` | `rd2484r_driver` | `diagnostics_node` | 将 `RadarStatus` 映射为标准 `/diagnostics`（OK/WARN/ERROR），不产生数据 |
-| `marker_publisher` | `rd2484r_visualization` | `marker_publisher` | 360° 几何、检测、类别/强度颜色、标签、盲区、状态/图例文本 |
-| `pointcloud_publisher` | `rd2484r_visualization` | `pointcloud_publisher` | 把具备 `has_cartesian` 的检测发布为 PointCloud2；可选 TF 变换 |
+| `radar_node` | `dji_rd2484r_driver` | `radar_node` | 仿真/离线/只读在线数据源 → 统一检测与状态话题 |
+| `diagnostics_node` | `dji_rd2484r_driver` | `diagnostics_node` | 将 `RadarStatus` 映射为标准 `/diagnostics`（OK/WARN/ERROR），不产生数据 |
+| `marker_publisher` | `dji_rd2484r_visualization` | `marker_publisher` | 360° 几何、检测、类别/强度颜色、标签、盲区、状态/图例文本 |
+| `pointcloud_publisher` | `dji_rd2484r_visualization` | `pointcloud_publisher` | 把具备 `has_cartesian` 的检测发布为 PointCloud2；可选 TF 变换 |
 | `data_inspector.py` | `dji_rd2484r_tools` | — | 无 ROS 依赖的 `.bin`/`.jsonl` 原始数据检查工具 |
 | `bag_analyzer.py` | `dji_rd2484r_tools` | — | 读取 rosbag2 并汇总数据质量/内容 |
 

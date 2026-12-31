@@ -229,5 +229,13 @@ def run_with_sigint(cmd, duration_s: float, env=None, log_path=None):
 def markers_by_namespace(marker_array):
     result = defaultdict(list)
     for marker in marker_array.markers:
-        result[marker.namespace].append(marker)
+        result[marker.ns].append(marker)
     return result
+
+
+def diag_level(status) -> int:
+    """DiagnosticStatus.level is uint8 (bytes in Python) on some RMW bindings."""
+    level = status.level
+    if isinstance(level, (bytes, bytearray)):
+        return int(level[0]) if level else 0
+    return int(level)

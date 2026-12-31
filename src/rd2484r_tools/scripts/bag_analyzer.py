@@ -360,6 +360,23 @@ def _load_message_class(type_name: str):
     return get_message(type_name)
 
 
+def _deserialize_message(data, cls):
+    """Decode one CDR payload across rclpy versions.
+
+    Recent rosidl Python generators no longer expose a per-message
+    ``deserialize`` method; ``rclpy.serialization.deserialize_message`` is the
+    supported entry point.  Keep the old instance-method fallback for
+    environments that only provide the pre-Lyrical API.
+    """
+    try:
+        from rclpy.serialization import deserialize_message
+    except ImportError:
+        msg = cls()
+        msg.deserialize(bytes(data))
+        return msg
+    return deserialize_message(bytes(data), cls)
+
+
 def open_reader(bag_path: str):
     """Open *bag_path* with SequentialReader, trying auto/sqlite3/mcap storage.
 
@@ -460,7 +477,14 @@ def summarize_reader(
         try:
             if not reader.has_next():
                 break
-            item = reader.read_next()
+            # Newer rosbag2_py deprecates read_next() in favour of
+            # read_next_ext(), which returns (topic, data, receive_ts, send_ts).
+            # Normalise to the historical 3-tuple shape used below.
+            if hasattr(reader, "read_next_ext"):
+                ext_item = reader.read_next_ext()
+                item = (ext_item[0], ext_item[1], ext_item[2]) if len(ext_item) >= 3 else ext_item
+            else:
+                item = reader.read_next()
         except Exception as exc:
             # A failing read_next may be a DeserializationError/RuntimeError from
             # the storage plugin; keep all statistics gathered so far.
@@ -514,8 +538,7 @@ def summarize_reader(
                 if cls is None:
                     cls = message_class_resolver(type_name)
                     class_cache[type_name] = cls
-                msg = cls()
-                msg.deserialize(data)
+                msg = _deserialize_message(data, cls)
             else:
                 # Non-standard reader that already hands back message objects.
                 msg = data

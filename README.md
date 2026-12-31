@@ -108,7 +108,7 @@ python3 src/rd2484r_tools/scripts/data_inspector.py test/data/qiaoen_real_0x00f0
 # 终端 1：仿真且不打开 RViz（或 replay.launch.py）
 ros2 launch dji_rd2484r_bringup simulation.launch.py rviz:=false
 # 终端 2：录制
-ros2 bag record -o bags/demo /dji_radar/status /dji_radar/detections /dji_radar/points
+ros2 bag record -o bags/demo --topics /dji_radar/status /dji_radar/detections /dji_radar/points
 # 数秒后 Ctrl-C；分析
 ros2 run dji_rd2484r_tools bag_analyzer.py bags/demo
 # 终端 1 改用回放视图（只启动可视化/诊断/TF）：

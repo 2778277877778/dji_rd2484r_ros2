@@ -17,6 +17,7 @@ rclpy = pytest.importorskip("rclpy")
 from ros_test_utils import (  # noqa: E402
     LaunchRunner,
     Probe,
+    diag_level,
     markers_by_namespace,
     run_cmd,
     run_with_sigint,
@@ -64,7 +65,7 @@ def test_record_analyze_and_replay_bag_into_viewer(tmp_path):
         rec_rc, rec_log = run_with_sigint(
             [
                 "ros2", "bag", "record", "-o", str(bag_dir),
-                STATUS, DETECTIONS, POINTS,
+                "--topics", STATUS, DETECTIONS, POINTS,
             ],
             duration_s=4.5,
             log_path=artifacts / "logs" / "bag_record.log",
@@ -91,7 +92,7 @@ def test_record_analyze_and_replay_bag_into_viewer(tmp_path):
         timeout=40,
     )
     print(analyzed.stdout[-3000:])
-    assert analyzed.returncode == 0, analyzed.stdout + analyzed.stderr
+    assert analyzed.returncode == 0, (analyzed.stdout or "") + (analyzed.stderr or "")
     report = json.loads(analyzed.stdout)
     assert report["ok"] is True, report.get("error")
     assert report["message_count"] > 0 and report["duration_sec"] > 0
@@ -127,7 +128,7 @@ def test_record_analyze_and_replay_bag_into_viewer(tmp_path):
         assert viewer.proc.poll() is None, f"viewer exited early\n{viewer.tail(80)}"
         played = run_cmd(["ros2", "bag", "play", str(bag_dir), "--rate", "2.0"], timeout=40)
         print(played.stdout[-1500:])
-        assert played.returncode == 0, played.stdout + played.stderr
+        assert played.returncode == 0, (played.stdout or "") + (played.stderr or "")
         ok = replay_probe.wait_until(
             lambda p: p.count(DETECTIONS) > 0 and p.count(STATUS) > 0 and p.count(POINTS) > 0
             and p.count(VIZ) > 0 and p.count(DIAGS) > 0,
@@ -146,7 +147,7 @@ def test_record_analyze_and_replay_bag_into_viewer(tmp_path):
         assert status_markers and "SIMULATED DATA - NOT REAL RADAR" in status_markers[0].text
         assert "configured range_max_m=25" in status_markers[0].text
         assert len([m for m in by_ns["detections"] if m.action == 0]) == 4
-        assert any(m.id == 0 and m.namespace == "no_data" for m in viz.markers) is False
+        assert any(m.id == 0 and m.ns == "no_data" for m in viz.markers) is False
         assert replay_probe.latest(POINTS).width >= 400
         dets = replay_probe.msgs(DETECTIONS)
         assert all(a.simulated and a.source_kind == 1 for a in dets)
@@ -155,8 +156,14 @@ def test_record_analyze_and_replay_bag_into_viewer(tmp_path):
         # so the marker text keeps the recorded-age field rather than deriving it
         # from the current wall clock.
         assert "data_age_ms " in status_markers[0].text
-        diag_seen = any(
-            any(s.level in (0, 1) for s in arr.status) for arr in replay_probe.msgs(DIAGS)
+        # diagnostics_node publishes at 1 Hz; give it one tick after the replay
+        # so an OK/WARN reaction to the replayed status is observed (pre-replay
+        # diagnostics are ERROR "no status yet").
+        diag_seen = replay_probe.wait_until(
+            lambda p: any(
+                any(diag_level(s) in (0, 1) for s in arr.status) for arr in p.msgs(DIAGS)
+            ),
+            timeout=5.0,
         )
         assert diag_seen, "viewer diagnostics did not react to replayed status"
     finally:

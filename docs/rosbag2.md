@@ -29,7 +29,7 @@ ros2 launch dji_rd2484r_bringup simulation.launch.py rviz:=false
 source install/setup.bash
 mkdir -p bags
 ros2 bag record -o bags/simulation_demo \
-  /dji_radar/status /dji_radar/detections /dji_radar/points
+  --topics /dji_radar/status /dji_radar/detections /dji_radar/points
 # 录制数秒后按 Ctrl-C；默认存储插件由发行版决定（Lyrical 默认 mcap）。
 ```
 
@@ -38,7 +38,7 @@ ros2 bag record -o bags/simulation_demo \
 ```bash
 ros2 launch dji_rd2484r_bringup replay.launch.py rviz:=false loop:=true
 # 另一终端：
-ros2 bag record -o bags/real_capture_replay /dji_radar/status /dji_radar/detections /dji_radar/points
+ros2 bag record -o bags/real_capture_replay --topics /dji_radar/status /dji_radar/detections /dji_radar/points
 ```
 
 注意：这录制的是“真实抓包的回放经过 ROS 发布后的结果”，`source_kind=RECORDED_REAL`；它不是现场在线雷达的原始 UDP 包。若需保存原始 UDP 负载，应另行使用网络抓包工具，本项目不提供抓包/注入工具。

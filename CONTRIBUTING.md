@@ -45,7 +45,7 @@
 | `src/rd2484r_driver` | 不在回调里阻塞；坏帧/断线/EOF 不崩溃；状态必须明确来源与有效/过期原因 |
 | `src/rd2484r_visualization` | Marker 文本仅 ASCII；首 Marker 为 DELETEALL；不从缺失字段造点；动态参数需校验并重绘 |
 | `src/rd2484r_bringup` | 默认仿真/离线；在线入口显式、注释标明未实物验证；RViz 配置随包安装 |
-| `src/dji_rd2484r_tools` | `data_inspector.py` 不依赖 ROS；`bag_analyzer.py` 优雅处理坏消息/存储回退，退出码有文档 |
+| `src/rd2484r_tools` | `data_inspector.py` 不依赖 ROS；`bag_analyzer.py` 优雅处理坏消息/存储回退，退出码有文档 |
 | `test/` | 集成测试通过真实 `ros2 launch` 进程；不允许用 mock 消息替代全部链路；清理所有子进程；`rviz_smoke.sh` 生成截图 artifact |
 
 ## 5. 提交与 PR

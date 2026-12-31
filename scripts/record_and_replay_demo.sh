@@ -25,7 +25,7 @@ SIM_PID=$!
 sleep 3
 
 ros2 bag record -o "${BAG_DIR}" \
-  /dji_radar/status /dji_radar/detections /dji_radar/points > /tmp/rd2484r_demo_record.log 2>&1 &
+  --topics /dji_radar/status /dji_radar/detections /dji_radar/points > /tmp/rd2484r_demo_record.log 2>&1 &
 REC_PID=$!
 sleep 4
 kill -INT "${REC_PID}" 2>/dev/null || true
