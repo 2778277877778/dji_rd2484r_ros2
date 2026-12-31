@@ -26,34 +26,30 @@ find_package(builtin_interfaces REQUIRED)
 # ---------------------------------------------------------------------------
 add_executable(marker_publisher src/marker_publisher.cpp)
 target_compile_features(marker_publisher PRIVATE cxx_std_20)
-ament_target_dependencies(marker_publisher
-  rclcpp
-  rd2484r_msgs
-  rd2484r_core
-  std_msgs
-  visualization_msgs
-  geometry_msgs
-  builtin_interfaces
+target_link_libraries(marker_publisher PRIVATE
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+  ${rd2484r_msgs_TARGETS}
+  ${visualization_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  ${builtin_interfaces_TARGETS}
+  rd2484r::rd2484r_core
 )
-# rd2484r_core exports the imported target rd2484r::rd2484r_core; link it
-# explicitly so find_azimuth_gaps() resolves regardless of how
-# ament_target_dependencies treats target-only exports.
-target_link_libraries(marker_publisher PRIVATE rd2484r::rd2484r_core)
 
 # ---------------------------------------------------------------------------
 # pointcloud_publisher: finite has_cartesian detections -> sensor_msgs/PointCloud2
 # ---------------------------------------------------------------------------
 add_executable(pointcloud_publisher src/pointcloud_publisher.cpp)
 target_compile_features(pointcloud_publisher PRIVATE cxx_std_20)
-ament_target_dependencies(pointcloud_publisher
-  rclcpp
-  rd2484r_msgs
-  std_msgs
-  sensor_msgs
-  geometry_msgs
-  tf2
-  tf2_ros
-  builtin_interfaces
+target_link_libraries(pointcloud_publisher PRIVATE
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+  ${rd2484r_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  ${builtin_interfaces_TARGETS}
+  tf2::tf2
+  tf2_ros::tf2_ros
 )
 
 install(TARGETS

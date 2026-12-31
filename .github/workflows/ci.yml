@@ -47,6 +47,9 @@ jobs:
     runs-on: ubuntu-latest
     container: osrf/ros:lyrical-desktop-full
     timeout-minutes: 45
+    env:
+      RD2484R_ARTIFACTS: ${{ github.workspace }}/artifacts
+      RD2484R_ARTIFACTS_DIR: ${{ github.workspace }}/artifacts
     steps:
       - name: Prepare auxiliary test tools
         run: |

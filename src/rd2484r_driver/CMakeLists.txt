@@ -14,12 +14,22 @@ find_package(rd2484r_transport REQUIRED)
 find_package(rd2484r_msgs REQUIRED)
 
 add_executable(radar_node src/radar_node.cpp)
-ament_target_dependencies(radar_node rclcpp std_msgs rd2484r_msgs)
-target_link_libraries(radar_node rd2484r::rd2484r_core rd2484r_transport)
+target_link_libraries(radar_node PRIVATE
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+  ${rd2484r_msgs_TARGETS}
+  rd2484r::rd2484r_core
+  rd2484r_transport
+)
 target_compile_features(radar_node PRIVATE cxx_std_20)
 
 add_executable(diagnostics_node src/diagnostics_node.cpp)
-ament_target_dependencies(diagnostics_node rclcpp std_msgs diagnostic_msgs rd2484r_msgs)
+target_link_libraries(diagnostics_node PRIVATE
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+  ${diagnostic_msgs_TARGETS}
+  ${rd2484r_msgs_TARGETS}
+)
 target_compile_features(diagnostics_node PRIVATE cxx_std_20)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
