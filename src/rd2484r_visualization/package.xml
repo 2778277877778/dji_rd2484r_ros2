@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>rd2484r_visualization</name>
+  <name>dji_rd2484r_visualization</name>
   <version>0.1.0</version>
   <description>
     RViz2 marker and PointCloud2 visualisation nodes for the DJI Agras T40 RD2484R
     research pipeline. The visualisation is derived strictly from the published
-    rd2484r_msgs messages; no measurements are synthesised here.
+    dji_rd2484r_msgs messages; no measurements are synthesised here.
   </description>
   <maintainer email="maintainers@example.invalid">dji_rd2484r_ros2 contributors</maintainer>
   <license>MIT</license>
@@ -14,8 +14,8 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
 
   <depend>rclcpp</depend>
-  <depend>rd2484r_msgs</depend>
-  <depend>rd2484r_core</depend>
+  <depend>dji_rd2484r_msgs</depend>
+  <depend>dji_rd2484r_core</depend>
   <depend>std_msgs</depend>
   <depend>visualization_msgs</depend>
   <depend>sensor_msgs</depend>

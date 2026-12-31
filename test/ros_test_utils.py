@@ -14,7 +14,7 @@ import rclpy
 from diagnostic_msgs.msg import DiagnosticArray
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
-from rd2484r_msgs.msg import RadarDetectionArray, RadarStatus
+from dji_rd2484r_msgs.msg import RadarDetectionArray, RadarStatus
 from sensor_msgs.msg import PointCloud2
 from visualization_msgs.msg import MarkerArray
 

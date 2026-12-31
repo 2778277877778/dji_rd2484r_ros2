@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(rd2484r_bringup NONE)
+project(dji_rd2484r_bringup NONE)
 
 find_package(ament_cmake REQUIRED)
 

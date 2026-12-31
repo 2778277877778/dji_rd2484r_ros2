@@ -42,16 +42,16 @@
 
 #include "rd2484r_core/coordinate.hpp"
 #include "rd2484r_core/types.hpp"
-#include "rd2484r_msgs/msg/radar_detection.hpp"
-#include "rd2484r_msgs/msg/radar_detection_array.hpp"
-#include "rd2484r_msgs/msg/radar_status.hpp"
+#include "dji_rd2484r_msgs/msg/radar_detection.hpp"
+#include "dji_rd2484r_msgs/msg/radar_detection_array.hpp"
+#include "dji_rd2484r_msgs/msg/radar_status.hpp"
 
 namespace
 {
 
-using rd2484r_msgs::msg::RadarDetection;
-using rd2484r_msgs::msg::RadarDetectionArray;
-using rd2484r_msgs::msg::RadarStatus;
+using dji_rd2484r_msgs::msg::RadarDetection;
+using dji_rd2484r_msgs::msg::RadarDetectionArray;
+using dji_rd2484r_msgs::msg::RadarStatus;
 using visualization_msgs::msg::Marker;
 using visualization_msgs::msg::MarkerArray;
 

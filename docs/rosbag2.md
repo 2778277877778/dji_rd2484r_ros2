@@ -6,8 +6,8 @@
 
 | 话题 | 类型 | 是否建议录制 | 说明 |
 |---|---|---|---|
-| `/dji_radar/detections` | `rd2484r_msgs/msg/RadarDetectionArray` | **是** | 完整检测、来源信息与缺失标记，是回放的核心 |
-| `/dji_radar/status` | `rd2484r_msgs/msg/RadarStatus` | **是** | 连接/有效/丢包/拒绝/更新时刻/来源 |
+| `/dji_radar/detections` | `dji_rd2484r_msgs/msg/RadarDetectionArray` | **是** | 完整检测、来源信息与缺失标记，是回放的核心 |
+| `/dji_radar/status` | `dji_rd2484r_msgs/msg/RadarStatus` | **是** | 连接/有效/丢包/拒绝/更新时刻/来源 |
 | `/dji_radar/points` | `sensor_msgs/msg/PointCloud2` | 可选 | 可由检测和录制时的可视化节点重建，但录制它可直接用于其它点云工具 |
 | `/dji_radar/visualization` | `visualization_msgs/msg/MarkerArray` | 否 | 由 `marker_publisher` 根据前两个话题重建，体积大且含显示参数；需要精确复现视图时可额外录 |
 | `/diagnostics` | `diagnostic_msgs/msg/DiagnosticArray` | 否 | 派生健康状态 |
@@ -47,8 +47,8 @@ ros2 bag record -o bags/real_capture_replay /dji_radar/status /dji_radar/detecti
 
 ```bash
 ros2 bag info bags/simulation_demo
-ros2 run rd2484r_tools bag_analyzer.py bags/simulation_demo
-ros2 run rd2484r_tools bag_analyzer.py bags/simulation_demo --json
+ros2 run dji_rd2484r_tools bag_analyzer.py bags/simulation_demo
+ros2 run dji_rd2484r_tools bag_analyzer.py bags/simulation_demo --json
 # 也可以直接运行源码脚本（无需 colcon 安装）：
 python3 src/rd2484r_tools/scripts/bag_analyzer.py bags/simulation_demo --expect-topic /dji_radar/detections
 ```

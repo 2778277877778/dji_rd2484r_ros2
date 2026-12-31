@@ -110,7 +110,7 @@ ros2 launch dji_rd2484r_bringup simulation.launch.py rviz:=false
 # 终端 2：录制
 ros2 bag record -o bags/demo /dji_radar/status /dji_radar/detections /dji_radar/points
 # 数秒后 Ctrl-C；分析
-ros2 run rd2484r_tools bag_analyzer.py bags/demo
+ros2 run dji_rd2484r_tools bag_analyzer.py bags/demo
 # 终端 1 改用回放视图（只启动可视化/诊断/TF）：
 ros2 launch dji_rd2484r_bringup viewer.launch.py
 # 终端 2：
@@ -134,8 +134,8 @@ ros2 launch dji_rd2484r_bringup hardware.launch.py mode:=hardware_udp
 
 | 话题 | 类型 | 说明 |
 |---|---|---|
-| `/dji_radar/detections` | `rd2484r_msgs/msg/RadarDetectionArray` | 每帧检测；来源类型、`simulated`、`source_seq`、原始序号 |
-| `/dji_radar/status` | `rd2484r_msgs/msg/RadarStatus` | 连接/有效/丢包/拒绝/忽略/覆盖率/帧率/年龄/状态文本 |
+| `/dji_radar/detections` | `dji_rd2484r_msgs/msg/RadarDetectionArray` | 每帧检测；来源类型、`simulated`、`source_seq`、原始序号 |
+| `/dji_radar/status` | `dji_rd2484r_msgs/msg/RadarStatus` | 连接/有效/丢包/拒绝/忽略/覆盖率/帧率/年龄/状态文本 |
 | `/dji_radar/points` | `sensor_msgs/msg/PointCloud2` | 仅由 `has_cartesian=true` 且坐标有限的检测生成 |
 | `/dji_radar/visualization` | `visualization_msgs/msg/MarkerArray` | 360° 几何、检测、文本、盲区、状态/图例 |
 | `/diagnostics` | `diagnostic_msgs/msg/DiagnosticArray` | 1 Hz 标准诊断 |
@@ -172,13 +172,13 @@ dji_rd2484r_ros2/
 │   └── testing.md                 本地/CI 测试说明
 ├── scripts/                       构建、核心检查、示例录制回放
 ├── src/
-│   ├── rd2484r_msgs/              3 个 ROS 2 消息
+│   ├── rd2484r_msgs/              ROS 包 dji_rd2484r_msgs：3 个消息
 │   ├── rd2484r_core/              纯 C++20 协议/校验/仿真核心 + GoogleTests
 │   ├── rd2484r_transport/         离线、只读 UDP/T40R 桥传输
 │   ├── rd2484r_driver/            radar_node、diagnostics_node
 │   ├── rd2484r_visualization/     marker_publisher、pointcloud_publisher
 │   ├── rd2484r_bringup/           launch、config、rviz、安装夹具
-│   └── rd2484r_tools/             data_inspector.py、bag_analyzer.py
+│   └── rd2484r_tools/             ROS 包 dji_rd2484r_tools：data_inspector.py、bag_analyzer.py
 └── test/
     ├── data/                      真实 60 帧夹具、期望值、上游 MIT 许可
     ├── test_tools.py
@@ -187,6 +187,8 @@ dji_rd2484r_ros2/
     ├── ros_test_utils.py
     └── rviz_smoke.sh
 ```
+
+> 源码目录名保留 `rd2484r_*`，而 ROS 包名、`ros2 run/launch` 名称统一带前缀：`dji_rd2484r_msgs/core/transport/driver/visualization/bringup/tools`。C++ 头文件包含路径仍为 `rd2484r_core/...`、`rd2484r_transport/...`，消息头文件为 `dji_rd2484r_msgs/...`。
 
 ## 5. 数据来源与验证摘要
 

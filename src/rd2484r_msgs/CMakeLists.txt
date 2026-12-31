@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(rd2484r_msgs)
+project(dji_rd2484r_msgs)
 
 find_package(ament_cmake REQUIRED)
 find_package(std_msgs REQUIRED)

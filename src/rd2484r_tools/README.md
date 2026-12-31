@@ -1,13 +1,13 @@
-# rd2484r_tools
+# dji_rd2484r_tools
 
 Offline diagnostics for RD2484R captures and rosbag2 recordings. The package is
 `ament_cmake` and installs two executable Python scripts into
-`lib/rd2484r_tools`.
+`lib/dji_rd2484r_tools`.
 
 ## `data_inspector.py`
 
 Pure Python standard library; works standalone (before sourcing ROS 2) and via
-`ros2 run rd2484r_tools data_inspector.py`.
+`ros2 run dji_rd2484r_tools data_inspector.py`.
 
 ```text
 data_inspector.py INPUT [--json] [--limit N] [--dump-points N] [--csv PATH]

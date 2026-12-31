@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>rd2484r_driver</name>
+  <name>dji_rd2484r_driver</name>
   <version>0.1.0</version>
   <description>ROS 2 nodes publishing RD2484R research detections and diagnostics from simulation, offline capture or read-only hardware ingress.</description>
   <maintainer email="maintainers@example.invalid">dji_rd2484r_ros2 contributors</maintainer>
@@ -12,9 +12,9 @@
   <depend>rclcpp</depend>
   <depend>std_msgs</depend>
   <depend>diagnostic_msgs</depend>
-  <depend>rd2484r_core</depend>
-  <depend>rd2484r_transport</depend>
-  <depend>rd2484r_msgs</depend>
+  <depend>dji_rd2484r_core</depend>
+  <depend>dji_rd2484r_transport</depend>
+  <depend>dji_rd2484r_msgs</depend>
 
   <export>
     <build_type>ament_cmake</build_type>

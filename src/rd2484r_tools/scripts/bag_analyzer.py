@@ -5,8 +5,8 @@ The analyzer opens a rosbag2 bag with ``rosbag2_py.SequentialReader`` (CDR
 deserialization), counts every topic/message and computes summary statistics
 for the project's message types:
 
-* ``rd2484r_msgs/msg/RadarStatus``
-* ``rd2484r_msgs/msg/RadarDetectionArray``
+* ``dji_rd2484r_msgs/msg/RadarStatus``
+* ``dji_rd2484r_msgs/msg/RadarDetectionArray``
 * ``sensor_msgs/msg/PointCloud2``
 * ``visualization_msgs/msg/MarkerArray``
 

@@ -149,7 +149,7 @@
 ### 5.2 构建与验证策略
 
 1. **代码标准**：C++20，ROS 2 Lyrical API；C++ 代码显式使用 `rclcpp`、`sensor_msgs`、`visualization_msgs`、`std_msgs`、`diagnostic_msgs`、`geometry_msgs`。
-2. **纯核心库与 ROS 解耦**：`rd2484r_core` 不依赖 ROS，可在任意带 C++20 编译器的 Debian 13 上单独构建并用 GoogleTest 测试；`rd2484r_msgs` 之外的消息转换在驱动包。
+2. **纯核心库与 ROS 解耦**：`rd2484r_core` 不依赖 ROS，可在任意带 C++20 编译器的 Debian 13 上单独构建并用 GoogleTest 测试；`dji_rd2484r_msgs` 之外的消息转换在驱动包。
 3. **Debian 13 真实主机验证**：在用户提供的 `100.104.186.78`（Debian 13.8、内核 6.12.122+deb13-amd64、4 核/14 GB）上做 C++20 核心库构建、GoogleTest 与 Python 工具测试。
 4. **完整 ROS 2 Lyrical 栈验证**：在 GitHub Actions 的 `osrf/ros:lyrical-desktop-full` 容器中编译整个 colcon 工作区，运行测试、launch、话题/参数检查、rosbag2 录制回放、RViz2 无头启动与截图。另设 `debian:13` 容器任务验证核心库与 Python 工具在该发行版上的原生构建。
 5. **Debian 13 本机安装 ROS 2 Lyrical 的正式路径**：按官方源码构建指引（`vcs import` + `rosdep` + `colcon`，Debian 跳过仅 Ubuntu 的 `software-properties-common`），本仓库提供 `scripts/setup_debian13_ros_source.sh` 步骤说明。**状态：UNVERIFIED（尚未在本项目完整执行整套 ROS 源码构建）**；不得把 Ubuntu 二进制安装命令直接写成 Debian 13 可用。
@@ -216,7 +216,7 @@
 ## 10. 交付范围决策
 
 - **许可证**：项目代码采用 MIT；真实 60 帧夹具来自 MIT 许可的 `qiaoen_python/RD2484R`，逐字保留版权与来源说明（见 `THIRD_PARTY_NOTICES.md`）。不复制或再分发任何 DJI 固件、官方镜像、Wi-Fi 固件二进制。
-- **首版包**：`rd2484r_msgs`、`rd2484r_core`、`rd2484r_transport`、`rd2484r_driver`、`rd2484r_visualization`、`rd2484r_bringup`、`rd2484r_tools`。
+- **首版包**：`dji_rd2484r_msgs`、`rd2484r_core`、`rd2484r_transport`、`rd2484r_driver`、`rd2484r_visualization`、`rd2484r_bringup`、`dji_rd2484r_tools`。
 - **首版真实数据链**：只读 TCP T40R bridge 客户端（心跳保活、不发控制）与只读 UDP 40204 监听；两者与离线回放共用同一个 DUML V2 + `0x00F0` 解析器。默认模式为 `simulation`，所有硬件模式必须显式指定。
 - **不实现**：`0x1E61` 解码、顶面热力图、CAN、电机控制、内存读取、固件/驱动自动安装、Web 可视化。它们记为 RESEARCHED / BLOCKED / 后续工作，而不是“完成”。
 - **测试真实性**：最终报告中的每条测试结果注明执行环境和命令；没有执行的写 UNVERIFIED，不写 PASS。

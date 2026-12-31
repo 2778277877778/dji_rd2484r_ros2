@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(rd2484r_visualization LANGUAGES CXX)
+project(dji_rd2484r_visualization LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,8 +11,8 @@ endif()
 
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
-find_package(rd2484r_msgs REQUIRED)
-find_package(rd2484r_core REQUIRED)
+find_package(dji_rd2484r_msgs REQUIRED)
+find_package(dji_rd2484r_core REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
@@ -29,7 +29,7 @@ target_compile_features(marker_publisher PRIVATE cxx_std_20)
 target_link_libraries(marker_publisher PRIVATE
   rclcpp::rclcpp
   ${std_msgs_TARGETS}
-  ${rd2484r_msgs_TARGETS}
+  ${dji_rd2484r_msgs_TARGETS}
   ${visualization_msgs_TARGETS}
   ${geometry_msgs_TARGETS}
   ${builtin_interfaces_TARGETS}
@@ -44,7 +44,7 @@ target_compile_features(pointcloud_publisher PRIVATE cxx_std_20)
 target_link_libraries(pointcloud_publisher PRIVATE
   rclcpp::rclcpp
   ${std_msgs_TARGETS}
-  ${rd2484r_msgs_TARGETS}
+  ${dji_rd2484r_msgs_TARGETS}
   ${sensor_msgs_TARGETS}
   ${geometry_msgs_TARGETS}
   ${builtin_interfaces_TARGETS}

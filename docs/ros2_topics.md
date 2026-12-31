@@ -26,8 +26,8 @@
 | `diagnostics_node` | `rd2484r_driver` | `diagnostics_node` | 将 `RadarStatus` 映射为标准 `/diagnostics`（OK/WARN/ERROR），不产生数据 |
 | `marker_publisher` | `rd2484r_visualization` | `marker_publisher` | 360° 几何、检测、类别/强度颜色、标签、盲区、状态/图例文本 |
 | `pointcloud_publisher` | `rd2484r_visualization` | `pointcloud_publisher` | 把具备 `has_cartesian` 的检测发布为 PointCloud2；可选 TF 变换 |
-| `data_inspector.py` | `rd2484r_tools` | — | 无 ROS 依赖的 `.bin`/`.jsonl` 原始数据检查工具 |
-| `bag_analyzer.py` | `rd2484r_tools` | — | 读取 rosbag2 并汇总数据质量/内容 |
+| `data_inspector.py` | `dji_rd2484r_tools` | — | 无 ROS 依赖的 `.bin`/`.jsonl` 原始数据检查工具 |
+| `bag_analyzer.py` | `dji_rd2484r_tools` | — | 读取 rosbag2 并汇总数据质量/内容 |
 
 Launcher：`dji_rd2484r_bringup/simulation.launch.py`、`replay.launch.py`、`viewer.launch.py`、`hardware.launch.py`。RViz 配置：`share/rd2484r_bringup/rviz/radar.rviz`。
 
@@ -35,8 +35,8 @@ Launcher：`dji_rd2484r_bringup/simulation.launch.py`、`replay.launch.py`、`vi
 
 | 话题 | 类型 | 发布者 | 默认 QoS | 说明 |
 |---|---|---|---|---|
-| `/dji_radar/detections` | `rd2484r_msgs/msg/RadarDetectionArray` | `radar_node` | Reliable / Volatile / KeepLast(10)，可参数切换 | 一帧一次；每帧 `header.stamp` = 发布时刻；仿真为 10 Hz 合成（可配），离线为回放节奏 |
-| `/dji_radar/status` | `rd2484r_msgs/msg/RadarStatus` | `radar_node` | 同上 | 每次有效帧后发布 + 周期（默认 5 Hz）发布，便于在无数据/断线时显示状态 |
+| `/dji_radar/detections` | `dji_rd2484r_msgs/msg/RadarDetectionArray` | `radar_node` | Reliable / Volatile / KeepLast(10)，可参数切换 | 一帧一次；每帧 `header.stamp` = 发布时刻；仿真为 10 Hz 合成（可配），离线为回放节奏 |
+| `/dji_radar/status` | `dji_rd2484r_msgs/msg/RadarStatus` | `radar_node` | 同上 | 每次有效帧后发布 + 周期（默认 5 Hz）发布，便于在无数据/断线时显示状态 |
 | `/dji_radar/points` | `sensor_msgs/msg/PointCloud2` | `pointcloud_publisher` | Reliable / Volatile / KeepLast(10) | 仅当至少一条检测 `has_cartesian=true` 且坐标有限才发布；字段 `x,y,z,intensity`（float32） |
 | `/dji_radar/visualization` | `visualization_msgs/msg/MarkerArray` | `marker_publisher` | Reliable / Volatile / KeepLast(5) | 首个 Marker 为 `DELETEALL`，随后为几何、检测、文本、缺口扇区等 |
 | `/diagnostics` | `diagnostic_msgs/msg/DiagnosticArray` | `diagnostics_node` | Reliable / Volatile / KeepLast(10) | 1 Hz，名称形如 `dji_rd2484r: radar`（以实际实现为准） |

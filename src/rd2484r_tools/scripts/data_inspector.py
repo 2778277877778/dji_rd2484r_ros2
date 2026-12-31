@@ -3,7 +3,7 @@
 
 This tool is deliberately dependency-free (Python standard library only) so it
 can be used before a ROS 2 environment is sourced, and through
-``ros2 run rd2484r_tools data_inspector.py`` once the package is installed.
+``ros2 run dji_rd2484r_tools data_inspector.py`` once the package is installed.
 
 It implements the same strict wire validation as ``rd2484r_core``:
 

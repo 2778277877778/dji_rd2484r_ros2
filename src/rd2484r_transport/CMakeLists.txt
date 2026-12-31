@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 3.20)
-project(rd2484r_transport LANGUAGES CXX)
+project(dji_rd2484r_transport LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(ament_cmake REQUIRED)
-find_package(rd2484r_core REQUIRED)
+find_package(dji_rd2484r_core REQUIRED)
 
 add_library(rd2484r_transport STATIC
   src/offline_transport.cpp
@@ -44,5 +44,5 @@ install(DIRECTORY include/ DESTINATION include)
 
 ament_export_targets(rd2484r_transportTargets NAMESPACE rd2484r:: HAS_LIBRARY_TARGET)
 ament_export_include_directories(include)
-ament_export_dependencies(rd2484r_core)
+ament_export_dependencies(dji_rd2484r_core)
 ament_package()

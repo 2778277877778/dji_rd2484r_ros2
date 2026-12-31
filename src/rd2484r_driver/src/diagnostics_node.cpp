@@ -10,7 +10,7 @@
 #include "diagnostic_msgs/msg/diagnostic_array.hpp"
 #include "diagnostic_msgs/msg/diagnostic_status.hpp"
 #include "diagnostic_msgs/msg/key_value.hpp"
-#include "rd2484r_msgs/msg/radar_status.hpp"
+#include "dji_rd2484r_msgs/msg/radar_status.hpp"
 
 namespace rd2484r_driver
 {
@@ -32,10 +32,10 @@ public:
 
     auto sub_qos = rclcpp::QoS(10).reliable();
     auto pub_qos = rclcpp::QoS(10).reliable();
-    subscription_ = create_subscription<rd2484r_msgs::msg::RadarStatus>(
+    subscription_ = create_subscription<dji_rd2484r_msgs::msg::RadarStatus>(
       status_topic_, sub_qos,
-      [this](rd2484r_msgs::msg::RadarStatus::ConstSharedPtr msg) {
-        last_status_ = std::make_shared<rd2484r_msgs::msg::RadarStatus>(*msg);
+      [this](dji_rd2484r_msgs::msg::RadarStatus::ConstSharedPtr msg) {
+        last_status_ = std::make_shared<dji_rd2484r_msgs::msg::RadarStatus>(*msg);
         last_status_received_ = std::chrono::steady_clock::now();
         has_status_ = true;
       });
@@ -140,10 +140,10 @@ private:
   std::string status_topic_;
   std::string diagnostics_topic_;
   std::uint32_t status_timeout_ms_{3000};
-  rclcpp::Subscription<rd2484r_msgs::msg::RadarStatus>::SharedPtr subscription_;
+  rclcpp::Subscription<dji_rd2484r_msgs::msg::RadarStatus>::SharedPtr subscription_;
   rclcpp::Publisher<diagnostic_msgs::msg::DiagnosticArray>::SharedPtr publisher_;
   rclcpp::TimerBase::SharedPtr timer_;
-  std::shared_ptr<rd2484r_msgs::msg::RadarStatus> last_status_;
+  std::shared_ptr<dji_rd2484r_msgs::msg::RadarStatus> last_status_;
   std::chrono::steady_clock::time_point last_status_received_{};
   bool has_status_{false};
 };

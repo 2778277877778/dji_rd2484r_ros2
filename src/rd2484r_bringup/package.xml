@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>rd2484r_bringup</name>
+  <name>dji_rd2484r_bringup</name>
   <version>0.1.0</version>
   <description>Launch files, configuration and RViz2 layout for the RD2484R research driver.</description>
   <maintainer email="maintainers@example.invalid">dji_rd2484r_ros2 contributors</maintainer>
@@ -12,12 +12,12 @@
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
-  <exec_depend>rd2484r_core</exec_depend>
-  <exec_depend>rd2484r_msgs</exec_depend>
-  <exec_depend>rd2484r_transport</exec_depend>
-  <exec_depend>rd2484r_driver</exec_depend>
-  <exec_depend>rd2484r_visualization</exec_depend>
-  <exec_depend>rd2484r_tools</exec_depend>
+  <exec_depend>dji_rd2484r_core</exec_depend>
+  <exec_depend>dji_rd2484r_msgs</exec_depend>
+  <exec_depend>dji_rd2484r_transport</exec_depend>
+  <exec_depend>dji_rd2484r_driver</exec_depend>
+  <exec_depend>dji_rd2484r_visualization</exec_depend>
+  <exec_depend>dji_rd2484r_tools</exec_depend>
   <exec_depend>tf2_ros</exec_depend>
   <exec_depend>rviz2</exec_depend>
 

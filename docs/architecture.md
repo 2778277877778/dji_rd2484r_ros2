@@ -14,7 +14,7 @@
 ## 2. 包与依赖
 
 ```text
-rd2484r_msgs            (ROS IDL: RadarDetection, RadarDetectionArray, RadarStatus)
+dji_rd2484r_msgs            (ROS IDL: RadarDetection, RadarDetectionArray, RadarStatus)
        ▲
        │ (driver/visualization only)
 rd2484r_core            (pure C++20: crc, dji_v2, blackbox_0x00f0, t40r_bridge,
@@ -28,19 +28,19 @@ rd2484r_driver          (radar_node, diagnostics_node)
        ├───────────────► rd2484r_visualization (marker_publisher, pointcloud_publisher)
        │
 rd2484r_bringup         (launch, config, rviz/radar.rviz, installed real fixture)
-rd2484r_tools           (data_inspector.py, bag_analyzer.py; independent Python)
+dji_rd2484r_tools           (data_inspector.py, bag_analyzer.py; independent Python)
 test/                   (fixture, Python tests, ROS integration + bag + RViz smoke)
 ```
 
 | 包 | 语言 | 依赖 | 主要文件/职责 |
 |---|---|---|---|
-| `rd2484r_msgs` | ROS IDL | `std_msgs` | 3 个消息；常量在消息内定义 |
+| `dji_rd2484r_msgs` | ROS IDL | `std_msgs` | 3 个消息；常量在消息内定义 |
 | `rd2484r_core` | C++20，无 ROS | 标准库；测试用 GoogleTest（找不到时 FetchContent） | `crc.cpp`、`dji_v2.cpp`、`blackbox_0x00f0.cpp`、`t40r_bridge.cpp`、`coordinate.cpp`、`validator.cpp`、`simulator.cpp` |
 | `rd2484r_transport` | C++20 + POSIX sockets（非 POSIX 下硬件桩返回错误） | `rd2484r_core` | `offline_transport.cpp`（长度前缀文件节流/循环/EOF）、`hardware_transport.cpp`（非阻塞 UDP 监听；T40R TCP 客户端仅发心跳并重连） |
 | `rd2484r_driver` | C++20 + rclcpp | core, transport, msgs, `diagnostic_msgs` | `radar_node.cpp`（模式/参数/计数/状态/发布）；`diagnostics_node.cpp`（映射 `/diagnostics`） |
 | `rd2484r_visualization` | C++20 + rclcpp + tf2 | msgs, core, `visualization_msgs`, `sensor_msgs`, `geometry_msgs`, `tf2_ros` | `marker_publisher.cpp`、`pointcloud_publisher.cpp` |
 | `rd2484r_bringup` | launch (Python) + YAML | 上面所有运行包 + `rviz2`, `tf2_ros` | 4 个 launch、3 个示例参数文件、`rviz/radar.rviz`、安装真实夹具到 share |
-| `rd2484r_tools` | Python 3（`data_inspector` 仅 stdlib；`bag_analyzer` 用 rosbag2_py/rosidl） | 无 ROS 脚本可独立运行；bag 需要 ROS 环境 | 安装到 `lib/rd2484r_tools`，可 `ros2 run` 或直接 `python3` 调用 |
+| `dji_rd2484r_tools` | Python 3（`data_inspector` 仅 stdlib；`bag_analyzer` 用 rosbag2_py/rosidl） | 无 ROS 脚本可独立运行；bag 需要 ROS 环境 | 安装到 `lib/dji_rd2484r_tools`，可 `ros2 run` 或直接 `python3` 调用 |
 
 ## 3. 核心库模块
 

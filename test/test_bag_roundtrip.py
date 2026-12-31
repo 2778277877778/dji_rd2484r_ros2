@@ -85,7 +85,7 @@ def test_record_analyze_and_replay_bag_into_viewer(tmp_path):
 
     analyzed = run_cmd(
         [
-            "ros2", "run", "rd2484r_tools", "bag_analyzer.py", str(bag_dir),
+            "ros2", "run", "dji_rd2484r_tools", "bag_analyzer.py", str(bag_dir),
             "--json", "--expect-topic", STATUS, "--expect-topic", DETECTIONS,
         ],
         timeout=40,

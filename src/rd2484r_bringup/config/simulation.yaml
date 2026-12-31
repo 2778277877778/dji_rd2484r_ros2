@@ -1,5 +1,5 @@
 # Example parameter-only launch of radar_node (no RViz, no derived nodes):
-#   ros2 run rd2484r_driver radar_node --ros-args --params-file <this file>
+#   ros2 run dji_rd2484r_driver radar_node --ros-args --params-file <this file>
 radar_node:
   ros__parameters:
     mode: simulation

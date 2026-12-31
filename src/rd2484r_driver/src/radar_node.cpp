@@ -11,9 +11,9 @@
 #include <vector>
 
 #include "rclcpp/rclcpp.hpp"
-#include "rd2484r_msgs/msg/radar_detection.hpp"
-#include "rd2484r_msgs/msg/radar_detection_array.hpp"
-#include "rd2484r_msgs/msg/radar_status.hpp"
+#include "dji_rd2484r_msgs/msg/radar_detection.hpp"
+#include "dji_rd2484r_msgs/msg/radar_detection_array.hpp"
+#include "dji_rd2484r_msgs/msg/radar_status.hpp"
 #include "rd2484r_core/blackbox_0x00f0.hpp"
 #include "rd2484r_core/coordinate.hpp"
 #include "rd2484r_core/simulator.hpp"
@@ -221,9 +221,9 @@ private:
 
   void create_publishers()
   {
-    detections_pub_ = create_publisher<rd2484r_msgs::msg::RadarDetectionArray>(
+    detections_pub_ = create_publisher<dji_rd2484r_msgs::msg::RadarDetectionArray>(
       detections_topic_, qos_);
-    status_pub_ = create_publisher<rd2484r_msgs::msg::RadarStatus>(status_topic_, qos_);
+    status_pub_ = create_publisher<dji_rd2484r_msgs::msg::RadarStatus>(status_topic_, qos_);
   }
 
   void configure_mode()
@@ -389,7 +389,7 @@ private:
     recent_accepts_.push_back(now_steady);
     prune_accept_history(now_steady);
 
-    rd2484r_msgs::msg::RadarDetectionArray array_msg;
+    dji_rd2484r_msgs::msg::RadarDetectionArray array_msg;
     array_msg.header.stamp = stamp;
     array_msg.header.frame_id = frame_id_;
     array_msg.source_kind = static_cast<std::uint8_t>(frame.source_kind);
@@ -398,7 +398,7 @@ private:
     array_msg.detections.reserve(frame.points.size());
     const float nan_f = std::numeric_limits<float>::quiet_NaN();
     for (const auto & p : frame.points) {
-      rd2484r_msgs::msg::RadarDetection d;
+      dji_rd2484r_msgs::msg::RadarDetection d;
       d.header = array_msg.header;
       d.range = static_cast<float>(p.range_m);
       d.azimuth = static_cast<float>(p.azimuth_rad);
@@ -518,7 +518,7 @@ private:
     const std::uint32_t age = age_ms(now_steady);
     const bool data_valid = has_valid_ && age <= stale_timeout_ms_;
 
-    rd2484r_msgs::msg::RadarStatus msg;
+    dji_rd2484r_msgs::msg::RadarStatus msg;
     msg.header.stamp = now();
     msg.header.frame_id = frame_id_;
     msg.connected = connected_;
@@ -568,8 +568,8 @@ private:
   rclcpp::QoS qos_{rclcpp::KeepLast(10)};
 
   // Runtime objects
-  rclcpp::Publisher<rd2484r_msgs::msg::RadarDetectionArray>::SharedPtr detections_pub_;
-  rclcpp::Publisher<rd2484r_msgs::msg::RadarStatus>::SharedPtr status_pub_;
+  rclcpp::Publisher<dji_rd2484r_msgs::msg::RadarDetectionArray>::SharedPtr detections_pub_;
+  rclcpp::Publisher<dji_rd2484r_msgs::msg::RadarStatus>::SharedPtr status_pub_;
   rclcpp::TimerBase::SharedPtr sim_timer_;
   rclcpp::TimerBase::SharedPtr poll_timer_;
   rclcpp::TimerBase::SharedPtr status_timer_;

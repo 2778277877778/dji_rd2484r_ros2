@@ -16,7 +16,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
-    bringup_share = get_package_share_directory("rd2484r_bringup")
+    bringup_share = get_package_share_directory("dji_rd2484r_bringup")
     rviz_config = os.path.join(bringup_share, "rviz", "radar.rviz")
     rviz = LaunchConfiguration("rviz")
     range_max_m = LaunchConfiguration("range_max_m")
@@ -42,14 +42,14 @@ def generate_launch_description():
             output="log",
         ),
         Node(
-            package="rd2484r_visualization",
+            package="dji_rd2484r_visualization",
             executable="pointcloud_publisher",
             name="pointcloud_publisher",
             parameters=[{"target_frame": ParameterValue(target_frame, value_type=str)}],
             output="screen",
         ),
         Node(
-            package="rd2484r_visualization",
+            package="dji_rd2484r_visualization",
             executable="marker_publisher",
             name="marker_publisher",
             parameters=[{
@@ -60,7 +60,7 @@ def generate_launch_description():
             output="screen",
         ),
         Node(
-            package="rd2484r_driver",
+            package="dji_rd2484r_driver",
             executable="diagnostics_node",
             name="diagnostics_node",
             output="screen",

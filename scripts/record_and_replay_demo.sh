@@ -35,7 +35,7 @@ cleanup
 trap - EXIT
 
 ros2 bag info "${BAG_DIR}"
-ros2 run rd2484r_tools bag_analyzer.py "${BAG_DIR}"
+ros2 run dji_rd2484r_tools bag_analyzer.py "${BAG_DIR}"
 
 echo "Playing bag in RViz2. Press Ctrl-C to stop."
 ros2 launch dji_rd2484r_bringup viewer.launch.py > /tmp/rd2484r_demo_viewer.log 2>&1 &

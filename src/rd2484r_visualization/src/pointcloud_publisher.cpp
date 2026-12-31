@@ -41,8 +41,8 @@
 #include "tf2_ros/buffer.hpp"
 #include "tf2_ros/transform_listener.hpp"
 
-#include "rd2484r_msgs/msg/radar_detection.hpp"
-#include "rd2484r_msgs/msg/radar_detection_array.hpp"
+#include "dji_rd2484r_msgs/msg/radar_detection.hpp"
+#include "dji_rd2484r_msgs/msg/radar_detection_array.hpp"
 
 namespace
 {
@@ -192,9 +192,9 @@ public:
       tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
     }
 
-    subscription_ = create_subscription<rd2484r_msgs::msg::RadarDetectionArray>(
+    subscription_ = create_subscription<dji_rd2484r_msgs::msg::RadarDetectionArray>(
       detections_topic_, rclcpp::SensorDataQoS(),
-      [this](const rd2484r_msgs::msg::RadarDetectionArray & msg) {
+      [this](const dji_rd2484r_msgs::msg::RadarDetectionArray & msg) {
         on_detections(msg);
       });
 
@@ -221,7 +221,7 @@ public:
   }
 
 private:
-  void on_detections(const rd2484r_msgs::msg::RadarDetectionArray & msg)
+  void on_detections(const dji_rd2484r_msgs::msg::RadarDetectionArray & msg)
   {
     std::vector<CloudPoint> points;
     points.reserve(msg.detections.size());
@@ -356,7 +356,7 @@ private:
   std::string points_topic_;
   std::string target_frame_;
   rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr publisher_;
-  rclcpp::Subscription<rd2484r_msgs::msg::RadarDetectionArray>::SharedPtr subscription_;
+  rclcpp::Subscription<dji_rd2484r_msgs::msg::RadarDetectionArray>::SharedPtr subscription_;
   std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
   // Type-erased to stay compatible across rclcpp callback-handle renames.

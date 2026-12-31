@@ -1,4 +1,4 @@
-"""Tests for rd2484r_tools (data_inspector.py and bag_analyzer.py).
+"""Tests for dji_rd2484r_tools (data_inspector.py and bag_analyzer.py).
 
 The data_inspector tests run the script as a subprocess (as a user would) and
 use only temporary synthetic fixtures plus the real 60-frame capture in
@@ -227,12 +227,12 @@ def test_package_xml_and_cmake_install():
     root = ET.parse(PACKAGE_DIR / "package.xml").getroot()
     assert root.tag == "package"
     assert root.attrib.get("format") == "3"
-    assert root.findtext("name") == "rd2484r_tools"
+    assert root.findtext("name") == "dji_rd2484r_tools"
     assert root.findtext("license") == "MIT"
     buildtools = {elem.text for elem in root.findall("buildtool_depend")}
     assert "ament_cmake" in buildtools
     exec_deps = {elem.text for elem in root.findall("exec_depend")}
-    assert {"rclpy", "rosbag2_py", "rd2484r_msgs", "python3"} <= exec_deps
+    assert {"rclpy", "rosbag2_py", "dji_rd2484r_msgs", "python3"} <= exec_deps
     export = root.find("export")
     assert export is not None and export.findtext("build_type") == "ament_cmake"
 
@@ -1251,8 +1251,8 @@ def test_bag_analyzer_aggregation_with_fake_reader():
     ms = 1_000_000
 
     metadata = [
-        ns(name="/dji_radar/status", type="rd2484r_msgs/msg/RadarStatus"),
-        ns(name="/dji_radar/detections", type="rd2484r_msgs/msg/RadarDetectionArray"),
+        ns(name="/dji_radar/status", type="dji_rd2484r_msgs/msg/RadarStatus"),
+        ns(name="/dji_radar/detections", type="dji_rd2484r_msgs/msg/RadarDetectionArray"),
         ns(name="/dji_radar/points", type="sensor_msgs/msg/PointCloud2"),
         ns(name="/dji_radar/markers", type="visualization_msgs/msg/MarkerArray"),
         ns(name="/diagnostics_other", type="std_msgs/msg/String"),
@@ -1448,7 +1448,7 @@ def test_bag_analyzer_decode_errors_missing_topics_and_read_errors():
     def resolver(type_name):
         return FakeMessage
 
-    status_meta = [ns(name="/status", type="rd2484r_msgs/msg/RadarStatus")]
+    status_meta = [ns(name="/status", type="dji_rd2484r_msgs/msg/RadarStatus")]
     good_status = enc({
         "connected": True, "data_valid": True, "simulated": True, "source_kind": 1,
         "rejected_packets": 0, "dropped_packets": 0, "last_frame_points": 10,
@@ -1559,7 +1559,7 @@ def test_bag_analyzer_decode_errors_missing_topics_and_read_errors():
 
 def test_bag_analyzer_error_details_are_bounded():
     ns = types.SimpleNamespace
-    metadata = [ns(name="/status", type="rd2484r_msgs/msg/RadarStatus")]
+    metadata = [ns(name="/status", type="dji_rd2484r_msgs/msg/RadarStatus")]
     messages = [("/status", b"bad", index * 1000) for index in range(130)]
 
     class Reader:
