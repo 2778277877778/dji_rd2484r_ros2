@@ -1,0 +1,41 @@
+[INFO] [launch]: All log files can be found below /github/home/.ros/log/2026-12-31-12-35-46-946055-1a091b0b1bfe-2995
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [static_transform_publisher-1]: process started with pid [3003]
+[INFO] [radar_node-2]: process started with pid [3004]
+[INFO] [pointcloud_publisher-3]: process started with pid [3005]
+[INFO] [marker_publisher-4]: process started with pid [3006]
+[INFO] [diagnostics_node-5]: process started with pid [3007]
+[INFO] [rviz2-6]: process started with pid [3008]
+[radar_node-2] [INFO] [1798720547.042757138] [radar_node]: radar_node started: mode=simulation frame_id=rd2484r_link source=SIMULATION (read-only; no motor/CAN/firmware control)
+[diagnostics_node-5] [INFO] [1798720547.068028711] [diagnostics_node]: diagnostics_node started: status=/dji_radar/status diagnostics=/diagnostics timeout=3000ms
+[marker_publisher-4] [INFO] [1798720547.073788007] [marker_publisher]: marker_publisher: detections=/dji_radar/detections status=/dji_radar/status visualization=/dji_radar/visualization frame_id=rd2484r_link range_max_m=25.000 ring_step_m=10.000 gap_threshold_deg=10.000 max_detection_labels=12
+[static_transform_publisher-1] [INFO] [1798720547.084793553] [radar_static_tf]: Spinning until stopped - publishing transform
+[static_transform_publisher-1] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-1] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-1] from 'radar_world' to 'rd2484r_link'
+[pointcloud_publisher-3] [INFO] [1798720547.089923165] [pointcloud_publisher]: pointcloud_publisher: detections=/dji_radar/detections points=/dji_radar/points target_frame='' (empty target_frame keeps the detections frame; TF disabled)
+[rviz2-6] [ERROR] [1798720547.133530296] [rviz2]: Could not open file: /github/home/.rviz2/persistent_settings
+[diagnostics_node-5] [INFO] [1798720548.068253078] [diagnostics_node]: diagnostics OK: /dji_radar/status
+[rviz2-6] [INFO] [1798720548.256038280] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-6] [INFO] [1798720548.256137313] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-6] [INFO] [1798720548.282254480] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-6] [INFO] [1798720548.347508350] [rviz2]: Subscribing to: /dji_radar/points
+[rviz2-6] [INFO] [1798720548.348922511] [rviz2]: Subscribing to: /dji_radar/points
+[rviz2-6] [INFO] [1798720548.360869692] [rviz2]: Subscribing to: /dji_radar/points
+[diagnostics_node-5] [INFO] [1798720551.068210155] [diagnostics_node]: diagnostics OK: /dji_radar/status
+[diagnostics_node-5] [INFO] [1798720553.068224885] [diagnostics_node]: diagnostics OK: /dji_radar/status
+[diagnostics_node-5] [INFO] [1798720556.068195978] [diagnostics_node]: diagnostics OK: /dji_radar/status
+[diagnostics_node-5] [INFO] [1798720558.068210982] [diagnostics_node]: diagnostics OK: /dji_radar/status
+[diagnostics_node-5] [INFO] [1798720561.068217268] [diagnostics_node]: diagnostics OK: /dji_radar/status
+[diagnostics_node-5] [INFO] [1798720563.841134923] [rclcpp]: signal_handler(signum=2)
+[radar_node-2] [INFO] [1798720563.841144624] [rclcpp]: signal_handler(signum=2)
+[static_transform_publisher-1] [INFO] [1798720563.841144660] [rclcpp]: signal_handler(signum=2)
+[marker_publisher-4] [INFO] [1798720563.841956705] [rclcpp]: signal_handler(signum=2)
+[rviz2-6] [INFO] [1798720563.843356342] [rclcpp]: signal_handler(signum=2)
+[pointcloud_publisher-3] [INFO] [1798720563.844321224] [rclcpp]: signal_handler(signum=2)
+[INFO] [rviz2-6]: process has finished cleanly [pid 3008]
+[INFO] [static_transform_publisher-1]: process has finished cleanly [pid 3003]
+[INFO] [marker_publisher-4]: process has finished cleanly [pid 3006]
+[INFO] [diagnostics_node-5]: process has finished cleanly [pid 3007]
+[INFO] [pointcloud_publisher-3]: process has finished cleanly [pid 3005]
+[INFO] [radar_node-2]: process has finished cleanly [pid 3004]

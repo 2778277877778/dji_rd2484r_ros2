@@ -143,17 +143,17 @@
 - 本项目直接查询 `http://packages.ros.org/ros2/ubuntu/dists/trixie/main/binary-amd64/Packages.gz`（2026-12-28）：共 78 个包，包含 `ros-dev-tools`、`python3-colcon-common-extensions`、`python3-rosdep`、`ros2-apt-source` 等，**没有 `ros-lyrical-rviz2`、`ros-lyrical-rosbag2`、`ros-lyrical-rclcpp`、`ros-lyrical-ros-base` 等核心包**。因此 Debian 13 上 `apt install ros-lyrical-desktop` 目前不可用。
 - REP 2000 对 **Tier 3** 的定义是：开发团队不运行单元测试套件，也不在该平台执行其他测试；因此“Debian 13 可源码构建”不等于官方已保证桌面/Qt 组件质量。
 - Docker Hub 存在官方镜像标签 `ros:lyrical`、`ros:lyrical-ros-base`、`osrf/ros:lyrical-desktop`、`osrf/ros:lyrical-desktop-full`，其容器基础为 Ubuntu 26.04 Resolute。它们适合作为 CI 中的 Lyrical 编译/测试环境，但不是 Debian 13 本机环境的证明。
-- 用户态发行渠道 **RoboStack `robostack-lyrical`** 提供 `ros-lyrical-desktop 0.13.0` 等 Linux x86-64 构建（声明 `__glibc >=2.28`），可作为 Debian 13 上免 sudo 的 Lyrical 验证环境；但观察到的构建版本略滞后于上游（rviz2 15.3.1、rosbag2 0.33.4、rclcpp 32.0.4 对应上游 15.3.3、0.33.6、32.0.8），且其 Python 为 3.12/3.14 而非系统 3.13。**本项目将优先尝试在 Debian 13 主机用它做真实编译/测试，并在最终状态中如实写明实际环境与版本。**
+- 用户态发行渠道 **RoboStack `robostack-lyrical`** 提供 `ros-lyrical-desktop 0.13.0` 等 Linux x86-64 构建（声明 `__glibc >=2.28`），可作为 Debian 13 上免 sudo 的 Lyrical 验证环境；但观察到的构建版本略滞后于上游（rviz2 15.3.1、rosbag2 0.33.4、rclcpp 32.0.4 对应上游 15.3.3、0.33.6、32.0.8），且其 Python 为 3.12/3.14 而非系统 3.13。**最终实际结果（2026-12-31）：已在用户 Debian 13 主机完成该用户态环境的安装、7 个包 colcon 构建、88 项 colcon 测试、5 项 ROS 集成测试与 1 项 rosbag2 闭环测试（全部通过）；它是社区 conda 构建，不是 Debian 官方包或 Tier 3 源码构建。**
 - 其他发行版：Jazzy Jalisco 官方支持 Ubuntu 24.04/Windows 等，不将 Debian 13 列为官方支持平台；Kilted Kaiju 是非 LTS，EOL 为 **2026-11-30（已 EOL）**；旧 Humble/Iron 均无 Debian 13 官方支持且已或临近 EOL。**因此目标发行版仍选 Lyrical，不使用已 EOL 的旧发行版替代。**
 
 ### 5.2 构建与验证策略
 
 1. **代码标准**：C++20，ROS 2 Lyrical API；C++ 代码显式使用 `rclcpp`、`sensor_msgs`、`visualization_msgs`、`std_msgs`、`diagnostic_msgs`、`geometry_msgs`。
 2. **纯核心库与 ROS 解耦**：`rd2484r_core` 不依赖 ROS，可在任意带 C++20 编译器的 Debian 13 上单独构建并用 GoogleTest 测试；`dji_rd2484r_msgs` 之外的消息转换在驱动包。
-3. **Debian 13 真实主机验证**：在用户提供的 `100.104.186.78`（Debian 13.8、内核 6.12.122+deb13-amd64、4 核/14 GB）上做 C++20 核心库构建、GoogleTest 与 Python 工具测试。
+3. **Debian 13 真实主机验证**：在用户提供的 `100.104.186.78`（Debian 13.8、内核 6.12.122+deb13-amd64、4 核/14 GB，无 sudo/Docker 权限）上，以用户态 micromamba 安装 RoboStack Lyrical（rclcpp 32.0.4、rosbag2 0.33.4、rviz2 15.3.1、g++ 16.2.0、Python 3.14.10），完成全部 7 个包构建、88 项 colcon 测试、5 项 ROS 集成测试与 1 项 rosbag2 闭环测试并通过；该主机无 Xvfb/ImageMagick，RViz 截图由 CI 的官方 Ubuntu 26.04 Lyrical 容器执行。
 4. **完整 ROS 2 Lyrical 栈验证**：在 GitHub Actions 的 `osrf/ros:lyrical-desktop-full` 容器中编译整个 colcon 工作区，运行测试、launch、话题/参数检查、rosbag2 录制回放、RViz2 无头启动与截图。另设 `debian:13` 容器任务验证核心库与 Python 工具在该发行版上的原生构建。
-5. **Debian 13 本机安装 ROS 2 Lyrical 的正式路径**：按官方源码构建指引（`vcs import` + `rosdep` + `colcon`，Debian 跳过仅 Ubuntu 的 `software-properties-common`），本仓库提供 `scripts/setup_debian13_ros_source.sh` 步骤说明。**状态：UNVERIFIED（尚未在本项目完整执行整套 ROS 源码构建）**；不得把 Ubuntu 二进制安装命令直接写成 Debian 13 可用。
-6. **CI 与现实的边界**：在 Ubuntu 26.04 官方 Lyrical 镜像里通过，只能证明 ROS 接口与我们的代码在该官方 Tier 1 Lyrical 环境可用；Debian 13 核心库通过只证明纯 C++/Python 层兼容；两者都不等于已通过 Debian 13 完整桌面栈验证。最终报告必须如实列出每条验证的环境。
+5. **Debian 13 本机安装 ROS 2 Lyrical 的官方路径**：按官方 Tier 3 源码构建指引（Pixi：`pixi.toml` + `ros2.repos` + `colcon`），见 `docs/installation.md`。**状态：UNVERIFIED（尚未在本项目完整执行整套官方 ROS 源码构建）**；不得把 Ubuntu 二进制安装命令或 RoboStack 社区构建直接写成 Debian 13 原生官方包。
+6. **CI 与现实的边界**：在 Ubuntu 26.04 官方 Lyrical 镜像里通过，证明 ROS 接口与代码在该官方 Tier 1 Lyrical 环境可用；Debian 13 核心 Python/C++ 测试通过证明纯核心层兼容；Debian 13 主机上的 RoboStack 通过则是社区 conda 构建下的完整栈验证，三者环境不同，报告分别列明，不互相冒充。
 
 ## 6. 可行性与范围判定
 
@@ -166,7 +166,7 @@
 | rosbag2 录制/回放 | **可行** | 标准话题录制；回放时由可视化节点重建 Marker；CI 验证 |
 | 真实在线只读接入（TCP T40R 桥 / UDP 40204） | **代码可提供，UNVERIFIED（无硬件）** | 协议来自上游实证；未做实物联调；可能因上游桥版本或雷达固件不同失效 |
 | 真实整机上电/旋转/CAN 驱动/顶面数据 | **OUT OF SCOPE / BLOCKED（硬件、安全）** | 无实物；非标接口冲突；危险旋转；不实现控制 |
-| Debian 13 本机完整 Lyrical 桌面环境 | **BLOCKED/UNVERIFIED** | 无 sudo 权限且 Trixie 仓库无 ROS 核心二进制包；需源码构建 |
+| Debian 13 本机完整 Lyrical 桌面环境 | **可用（RoboStack 用户态，已在本项目实测）；官方 Tier 3 源码构建 UNVERIFIED** | Trixie 无 ROS 核心 apt 包；用户态 RoboStack 在用户主机完成构建与全部功能测试；官方源码构建未执行 |
 | 1000 元内购置完整套件 | **NO-GO（新件）/ 高风险偶然可行（二手）** | 报价与预算分析见 §8 |
 
 ## 7. 主要技术风险与缓解

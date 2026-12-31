@@ -196,9 +196,9 @@ dji_rd2484r_ros2/
 - **独立复核**：60 帧全部外层 V2 与内层 sum8 校验通过；15,418 个点；seq 37960–38019；方位 1.031–5.204 rad、俯仰 −1.034…+0.921 rad、斜距 1.308–62.691 m；方位只覆盖约 239°（整个夹具合并命中 178 个 1° bin；单帧点稀疏，命中 77–95 个 bin），无数据区约 121°；所有点均无类别/置信度。
 - **验证环境**：
   - Debian 13 Trixie 容器（GitHub Actions）：核心 C++20 + Python 工具测试通过；
-  - 官方 `osrf/ros:lyrical-desktop-full`（Ubuntu 26.04 Resolute）容器：真实 `colcon build`、单元/集成/rosbag2/RViz2 测试（实际结果与运行链接见 [development_status.md](docs/development_status.md)）；
+  - 官方 `osrf/ros:lyrical-desktop-full`（Ubuntu 26.04 Resolute）容器：CI run [52965267147](https://github.com/2778277877778/dji_rd2484r_ros2/actions/runs/52965267147)（commit `200d91f`）**全部通过**：7 包 `colcon build`、`colcon test` 88 tests、ROS 集成 5 passed、rosbag2 闭环 1 passed、RViz2 Xvfb 冒烟与截图通过（见 [development_status.md](docs/development_status.md)）；
   - Windows 本地：`rd2484r_core` 87 项 GoogleTests 与 `test_tools.py` 43 项 pytest 通过；
-  - 用户提供的 Debian 13 主机：见状态文档中的环境与完成项（系统无 sudo；未完成系统级 ROS 安装）。
+- 用户提供的 Debian 13 主机（无 sudo）：用户态 RoboStack Lyrical（rclcpp 32.0.4 / rosbag2 0.33.4 / rviz2 15.3.1 / Python 3.14.10）实际完成 7 包构建、`colcon test` 88 tests、ROS 集成 5 passed、rosbag2 闭环 1 passed；该主机无 Xvfb，RViz 冒烟由 CI 完成。这是社区 conda 构建的完整栈验证，不是 Debian 原生官方包；官方 Tier 3 源码构建未执行。
 - **尚未验证**：真实雷达在线接入、真实 T40R 桥版本兼容、实车安装零位/手性/偏置、>22.63 m 混叠与 65.536 m 回绕、`0x1E61`、顶面数据、任何实机性能指标。
 
 ## 6. 预算结论（摘要）

@@ -1,0 +1,16 @@
+$ ros2 bag record -o /__w/dji_rd2484r_ros2/dji_rd2484r_ros2/artifacts/simulation_demo_bag --topics /dji_radar/status /dji_radar/detections /dji_radar/points
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1798720533.224154844] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1798720533.224168165] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1798720533.235584475] [rosbag2_recorder]: Starting recording to '/__w/dji_rd2484r_ros2/dji_rd2484r_ros2/artifacts/simulation_demo_bag'
+[WARN] [1798720533.235651282] [rosbag2_recorder]: No input serialization format specified, using default rmw serialization format: 'cdr'.
+[INFO] [1798720533.238097787] [rosbag2_recorder]: Listening for topics...
+[INFO] [1798720533.238141535] [rosbag2_recorder]: Recording...
+[INFO] [1798720533.238181853] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1798720533.337575189] [rosbag2_recorder]: Subscribed to topic '/dji_radar/detections'
+[INFO] [1798720533.341019160] [rosbag2_recorder]: Subscribed to topic '/dji_radar/points'
+[INFO] [1798720533.342266029] [rosbag2_recorder]: Subscribed to topic '/dji_radar/status'
+[INFO] [1798720533.342332865] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1798720533.342339949] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1798720537.389241733] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1798720537.391373482] [rosbag2_recorder]: Recording stopped
+[INFO] [1798720537.392576683] [rosbag2_recorder]: Event publisher thread: Exited

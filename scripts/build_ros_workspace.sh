@@ -11,9 +11,13 @@ if ! command -v ros2 >/dev/null 2>&1; then
   exit 1
 fi
 
+CMAKE_ARGS=(-DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=ON)
+if command -v ninja >/dev/null 2>&1; then
+  CMAKE_ARGS+=(-G Ninja)
+fi
 colcon build --symlink-install \
   --event-handlers console_direct+ \
-  --cmake-args -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=ON
+  --cmake-args "${CMAKE_ARGS[@]}"
 # shellcheck disable=SC1091
 source "${ROOT}/install/setup.bash"
 colcon test --event-handlers console_direct+

@@ -19,7 +19,7 @@ fi
 
 export MAMBA_ROOT_PREFIX="${MAMBA_ROOT}"
 "${MAMBA}" create -y -p "${PREFIX}" -c https://prefix.dev/robostack-lyrical -c conda-forge \
-  ros-lyrical-desktop
+  ros-lyrical-desktop colcon-common-extensions ninja gxx_linux-64 gcc_linux-64 pytest
 
 "${MAMBA}" run -p "${PREFIX}" python --version
 "${MAMBA}" run -p "${PREFIX}" ros2 --help >/dev/null

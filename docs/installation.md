@@ -54,6 +54,8 @@ micromamba activate "$HOME/ros-lyrical-env"
 ros2 --help
 ```
 
+同一前缀还需 `colcon-common-extensions`、`ninja`、`gxx_linux-64`、`gcc_linux-64`、`pytest` 才能编译本项目（本仓库的 `scripts/setup_robostack_lyrical.sh` 已把这些放进同一条 `micromamba create` 命令；`ros-lyrical-desktop` 本身不含编译器/colcon）。启用该环境后，`scripts/build_ros_workspace.sh` 会自动选用 Ninja。
+
 首次下载约 762 MB 安装包（实际缓存更大），视网络条件可能非常慢。若你的网络无法完成，请改用官方容器或自行配置镜像，不要把未完成的安装报告为成功。**本机/主机的实际完成情况见 `development_status.md`。**
 
 ### 3.3 官方容器（CI 使用；最省事，适合验证 ROS 接口，不是 Debian 13 原生）
@@ -78,7 +80,9 @@ source install/setup.bash
 主机（2026-12-28 核查）：`homelab-dev` = `100.104.186.78`，Debian GNU/Linux 13 trixie（13.8），内核 `6.12.122+deb13-amd64`，4 核、约 14 GiB 内存、约 93 GB 可用磁盘；用户 `dev`；**没有免密 sudo**，不在 `docker` 组；初始无 gcc/g++/cmake/colcon/ROS/pip。
 
 - 已安装用户态 `micromamba 2.10.0`（`~/.local/bin/micromamba`，`MAMBA_ROOT_PREFIX=~/.local/share/mamba`）。
-- `packages.ros.org`、conda-forge、prefix.dev 可访问；GitHub Release 大文件极慢；用户态 RoboStack 安装尝试受下载时长/网络影响（实际结果与时间见 `development_status.md`）。
+- `packages.ros.org`、conda-forge、prefix.dev 可访问；GitHub Release 大文件极慢。最终在 2026-12-31 成功完成用户态 RoboStack 安装：`~/rd2484r-work/rosenv` 中 `ros-lyrical-desktop 0.13.0`（rclcpp 32.0.4、rosbag2 0.33.4、rviz2 15.3.1、Python 3.14.10），并补装 `colcon-common-extensions`、`ninja`、`gxx_linux-64 16.2.0`、`pytest`。
+- 在该环境用 `micromamba run -p ~/rd2484r-work/rosenv <command>` 成功构建全部 7 个包，并运行 `colcon test`（88 tests）与集成/rosbag 测试全部通过；过程与版本见 `development_status.md`。
+- 首次安装曾因会话/网络中断未完成，清理前缀后重试成功；如遇下载失败可重试，不要把它误报为已安装。
 - 因无 sudo、无 Docker 权限且 Trixie 无 ROS 核心二进制包，未在该主机完成系统级 ROS 2 安装；不冒充完成。
 - 系统级源码构建（§3.1）需要 sudo 安装大量 Debian 开发依赖；本轮未执行。
 

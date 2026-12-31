@@ -77,11 +77,13 @@ python -m pytest test/test_tools.py -q
 
 ### 3.3 GitHub Actions（E2/E4）
 
-- CI 工作流：[ci.yml](../.github/workflows/ci.yml)。运行记录：
-  - **最终运行**：见 [Actions 页面](https://github.com/2778277877778/dji_rd2484r_ros2/actions) 中最新 `ci` run（commit `{{FINAL_COMMIT}}`）。{{CI_SUMMARY}}
+- CI 工作流：[ci.yml](../.github/workflows/ci.yml)。**代码验证运行**：[run 52965267147](https://github.com/2778277877778/dji_rd2484r_ros2/actions/runs/52965267147)，commit `200d91ff45d7dbb6c325b876e622dd657180fec6`，两个 job **全部 success**。其后提交只涉及文档、截图、`.gitignore` 与辅助安装/检查脚本，不修改任何包源码、消息或测试文件；最终 HEAD 可能领先于该验证提交。
+  - `debian13-core`：**success**（Debian 13 容器内核心 87 项 GoogleTest + Python 工具 43 项 pytest）。
+  - `ros-lyrical`：**success**（官方 Lyrical desktop-full 容器内构建 7 包、`colcon test` 88 tests、ROS 集成 5 passed、rosbag2 闭环 1 passed、RViz 冒烟通过）。
 - `debian13-core` job：Debian 13 容器内执行 `cmake`/`cmake --build`/`ctest` 与 `python3 -m pytest test/test_tools.py -q`。
 - `ros-lyrical` job：官方 `osrf/ros:lyrical-desktop-full` 容器内 `colcon build --symlink-install`、`colcon test`、`pytest test/test_ros_integration.py`、`pytest test/test_bag_roundtrip.py`、`bash test/rviz_smoke.sh`。
-- RViz 冒烟：`test/rviz_smoke.sh` 启动私有 Xvfb 与完整仿真 + RViz2（`radar.rviz`），截图保存为 artifact `ros-lyrical-artifacts`；下载后归档到 `docs/images/rviz_simulation.png`。{{RVIZ_DETAILS}}
+- **RViz 冒烟实际结果**：`test/rviz_smoke.sh` 在私有 Xvfb（1600×1000×24）下启动完整仿真 + RViz2 并成功截图；artifact `ros-lyrical-artifacts` 中原始截图为 `rviz_simulation.png`（1600×1000，206,432 bytes），唯一颜色数检查通过并归档为 [docs/images/rviz_simulation.png](images/rviz_simulation.png)（裁剪 RViz 窗口 1500×900）。RViz 日志（[docs/testing_rviz_ci.log](testing_rviz_ci.log)）显示 MarkerArray 与 PointCloud2 状态 OK、订阅 `/dji_radar/visualization` 与 `/dji_radar/points`、OpenGL 4.6、所有进程正常退出；截图实际可见类别色点、360° 环/刻度、检测距离/方位标注、图例与 `SIMULATED DATA - NOT REAL RADAR` 状态块（截图底部显示 31 fps）。日志中有一条首次启动 `/github/home/.rviz2/persistent_settings` 不存在的非致命提示，不影响图形渲染；这是 Xvfb + 软件 GL 环境的结果，不代表真实 GPU/桌面验收。
+- artifact 中还包含 3.9 秒录制生成的 `simulation_demo_bag/0_simulation_demo_bag_*.mcap`（1,979,527 bytes）与 `metadata.yaml`、录制/回放日志；本地下载产物不提交仓库（`artifacts/` 已忽略）。
 
 ## 4. 真实夹具复核（独立于上游测试）
 
