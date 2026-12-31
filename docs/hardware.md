@@ -327,7 +327,7 @@ Q 仓库的实测报告（`RD2484R/bridge/skills/t40-radar-reverse/SKILL.md:17-2
 - **c5 回归转速**：60 帧范围 1235.52–1235.63 rpm（均值 1235.56），与 `expected.txt` 一致；这是单帧斜率估计，**不是** CAN 实测转速，也不能替代标定。
 - **边界**：夹具不含安装零位、手性标定、地面真值、类别、置信度或绝对时间；`expected.txt` 由上游自己的 Python 解码器生成，非独立真值，但本项目独立解析确认其 60 行均与夹具首点字段一致。完整细节、上游脚注与矛盾见 [upstream_research.md](upstream_research.md)。
 
-> 口径更正：`feasibility_report.md` 曾写“每帧 230–272 点”；按夹具逐帧复核实际为 **230–281 点**（序号 37990、37993 两帧为 281 点）。本报告与 [upstream_research.md](upstream_research.md) 使用 230–281；主报告该两处表述待同步更正。
+> 口径说明：按夹具逐帧复核为 **230–281 点**（序号 37990、37993 两帧为 281 点）。本报告、[upstream_research.md](upstream_research.md) 与 [feasibility_report.md](feasibility_report.md) 均已使用该范围。
 
 ## 11. 未决问题与参考
 

@@ -193,9 +193,30 @@ def test_simulation_pipeline_topics_markers_cloud_params_diagnostics():
         ), [([(s.name, diag_level(s), s.message) for s in a.status]) for a in diag_arrays[-5:]]
 
         # ---- dynamic range adjustment ----
+        from rcl_interfaces.msg import Parameter, ParameterType, ParameterValue
+        from rcl_interfaces.srv import SetParameters
+
+        client = probe.node.create_client(SetParameters, "/marker_publisher/set_parameters")
+        assert client.wait_for_service(timeout_sec=5.0), "marker_publisher parameter service unavailable"
+
+        def call_set_range(value: float):
+            pv = ParameterValue()
+            pv.type = ParameterType.PARAMETER_DOUBLE
+            pv.double_value = value
+            request = SetParameters.Request()
+            request.parameters = [Parameter(name="range_max_m", value=pv)]
+            future = client.call_async(request)
+            deadline = time.monotonic() + 6.0
+            while not future.done() and time.monotonic() < deadline:
+                probe.spin_once(0.05)
+            assert future.done(), "SetParameters service did not answer"
+            response = future.result()
+            assert response is not None and len(response.results) == 1
+            return response.results[0]
+
         before = probe.count(VIZ)
-        result = run_cmd(["ros2", "param", "set", "--no-daemon", "/marker_publisher", "range_max_m", "40.0"], timeout=20)
-        assert result.returncode == 0, result.stdout
+        good = call_set_range(40.0)
+        assert good.successful, good.reason
         wait_msgs(
             probe,
             lambda p: any(
@@ -207,12 +228,18 @@ def test_simulation_pipeline_topics_markers_cloud_params_diagnostics():
             "dynamic range_max_m change was not rendered",
             runner,
         )
-        # Invalid value is rejected and keeps the previous valid range.
-        rejected = run_cmd(["ros2", "param", "set", "--no-daemon", "/marker_publisher", "range_max_m", "-1.0"], timeout=20)
-        assert "Setting parameter failed" in rejected.stdout or "rejected" in rejected.stdout.lower(), rejected.stdout
-        probe.spin_for(0.3)
-        current = run_cmd(["ros2", "param", "get", "--no-daemon", "/marker_publisher", "range_max_m"], timeout=20)
-        assert "40.0" in current.stdout, current.stdout
+        # Invalid value is rejected by the node's on-set callback and keeps the
+        # previous valid range.  The standard rcl_interfaces service exercises
+        # the node directly, independent of ros2cli discovery timing.
+        bad = call_set_range(-1.0)
+        assert bad.successful is False, "negative range_max_m must be rejected"
+        assert bad.reason, "rejection should include a reason"
+        probe.spin_for(0.5)
+        latest_text = [
+            m.text for m in probe.latest(VIZ).markers
+            if m.ns == "status_text" and m.action == 0
+        ][0]
+        assert "configured range_max_m=40" in latest_text, latest_text
     finally:
         probe.destroy()
         runner.stop()
