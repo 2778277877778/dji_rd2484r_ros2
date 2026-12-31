@@ -359,7 +359,8 @@ private:
   rclcpp::Subscription<rd2484r_msgs::msg::RadarDetectionArray>::SharedPtr subscription_;
   std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
-  rclcpp::OnSetParametersCallbackHandle::SharedPtr parameter_callback_handle_;
+  // Type-erased to stay compatible across rclcpp callback-handle renames.
+  std::shared_ptr<void> parameter_callback_handle_;
 };
 
 }  // namespace

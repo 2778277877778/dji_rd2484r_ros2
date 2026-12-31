@@ -1053,7 +1053,10 @@ private:
   rclcpp::Publisher<MarkerArray>::SharedPtr visualization_publisher_;
   rclcpp::Subscription<RadarDetectionArray>::SharedPtr detections_subscription_;
   rclcpp::Subscription<RadarStatus>::SharedPtr status_subscription_;
-  rclcpp::OnSetParametersCallbackHandle::SharedPtr parameter_callback_handle_;
+  // Type-erased handle: rclcpp versions differ in the callback handle's name
+  // (OnSetParametersCallbackHandle vs ParameterCallbackHandle).  A
+  // shared_ptr<void> keeps the cookie alive until reset without depending on it.
+  std::shared_ptr<void> parameter_callback_handle_;
 };
 
 }  // namespace
